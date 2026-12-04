@@ -1,1370 +1,995 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مدکارت (MedCard) | دستیار مطالعه پزشکی</title>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدکارت | پلتفرم فلش‌کارت و آزمون‌ساز پزشکی</title>
   <style>
-    /* ==========================================================================
-       راهنمای افزودن فونت فارسی لوکال (اختیاری):
-       اگر فایل Vazirmatn.woff2 را دانلود کردید و کنار فایل index.html قرار دادید،
-       کافی است علامت کامنت (/* و */) را از دور کد زیر بردارید تا فونت وزیرمتن
-       به صورت ۱۰۰٪ آفلاین و بدون نیاز به اینترنت روی سایت شما فعال شود:
-
-    @font-face {
-      font-family: 'Vazirmatn';
-      src: url('./Vazirmatn.woff2') format('woff2');
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: swap;
-    }
-    ========================================================================== */
-
-    /* ==================== متغیرهای رنگ و تم (حالت روز و شب) ==================== */
     :root {
-      --bg-body: #f4f7f8;
-      --bg-surface: #ffffff;
-      --bg-surface-alt: #f1f5f9;
-      --bg-header: rgba(255, 255, 255, 0.9);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
       --text-muted: #64748b;
-      --border-color: #e2e8f0;
-      --border-hover: #0d9488;
-
+      --border: #e2e8f0;
       --primary: #0d9488;
       --primary-dark: #0f766e;
-      --primary-light: #10b981;
-      --primary-soft: #f0fdfa;
-      --primary-soft-border: #99f6e4;
-
-      --success-bg: #ecfdf5;
-      --success-text: #065f46;
-      --success-border: #10b981;
-
-      --danger-bg: #fff1f2;
-      --danger-text: #9f1239;
-      --danger-border: #f43f5e;
-
-      --warning-bg: #fffbeb;
-      --warning-text: #92400e;
-      --warning-border: #f59e0b;
-
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
-      --shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.12);
-      --radius-md: 12px;
-      --radius-lg: 18px;
-      --radius-xl: 24px;
+      --primary-light: #ccfbf1;
+      --accent: #f59e0b;
+      --danger: #ef4444;
+      --success: #10b981;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
     }
-
-    html.dark {
-      --bg-body: #090e17;
-      --bg-surface: #111827;
-      --bg-surface-alt: #1e293b;
-      --bg-header: rgba(17, 24, 39, 0.9);
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --text: #f8fafc;
       --text-muted: #94a3b8;
-      --border-color: #1f2937;
-      --border-hover: #14b8a6;
-
+      --border: #334155;
       --primary: #14b8a6;
       --primary-dark: #0d9488;
-      --primary-light: #34d399;
-      --primary-soft: rgba(20, 184, 166, 0.12);
-      --primary-soft-border: rgba(20, 184, 166, 0.35);
-
-      --success-bg: rgba(16, 185, 129, 0.15);
-      --success-text: #6ee7b7;
-      --success-border: #10b981;
-
-      --danger-bg: rgba(244, 63, 94, 0.15);
-      --danger-text: #fda4af;
-      --danger-border: #f43f5e;
-
-      --warning-bg: rgba(245, 158, 11, 0.14);
-      --warning-text: #fcd34d;
-      --warning-border: rgba(245, 158, 11, 0.45);
-
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.5);
+      --primary-light: rgba(20, 184, 166, 0.15);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     }
-
-    /* ==================== تنظیمات پایه و تایپوگرافی ==================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-body);
-      color: var(--text-primary);
+      font-family: Tahoma, "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.7;
-      min-height: 100vh;
-      padding-bottom: 88px;
-      transition: background-color 0.25s ease, color 0.25s ease;
-      -webkit-font-smoothing: antialiased;
+      padding-bottom: 80px;
+      transition: background 0.25s, color 0.25s;
     }
+    button, input, select, textarea { font-family: inherit; }
+    .hidden { display: none !important; }
 
-    @media (min-width: 768px) {
-      body {
-        padding-bottom: 40px;
-      }
-    }
-
-    button, input, select, textarea {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    /* ==================== هدر و ناوبری ==================== */
+    /* هدر */
     .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: var(--bg-header);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-color);
+      z-index: 50;
     }
-
     .topbar-inner {
-      height: 68px;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
-
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      text-align: right;
-    }
-
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #0f766e, #10b981);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
-      flex-shrink: 0;
-    }
-
-    .brand-title {
+      font-weight: bold;
       font-size: 1.1rem;
-      font-weight: 800;
-      line-height: 1.2;
-      color: var(--text-primary);
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      font-weight: 600;
       color: var(--primary);
-      display: block;
+      cursor: pointer;
     }
-
-    .desktop-nav {
-      display: none;
-      align-items: center;
-      gap: 4px;
-      background: var(--bg-surface-alt);
-      padding: 4px;
-      border-radius: 14px;
-    }
-
-    @media (min-width: 768px) {
-      .desktop-nav {
-        display: flex;
-      }
-    }
-
-    .nav-tab {
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      transition: all 0.2s ease;
-    }
-
-    .nav-tab:hover {
-      color: var(--text-primary);
-    }
-
-    .nav-tab.active {
-      background: var(--bg-surface);
-      color: var(--primary);
-      font-weight: 700;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .theme-btn {
-      width: 42px;
-      height: 42px;
+    .brand-icon {
+      width: 38px;
+      height: 38px;
       border-radius: 12px;
-      background: var(--bg-surface-alt);
-      color: var(--text-secondary);
+      background: var(--primary);
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s ease;
     }
-
-    .theme-btn:hover {
-      background: var(--border-color);
-      color: var(--primary);
-    }
-
-    /* نوار ناوبری پایین موبایل */
-    .mobile-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 40;
-      background: var(--bg-header);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border-color);
+    .nav-links {
       display: flex;
-      justify-content: space-around;
-      padding: 8px 6px;
+      gap: 6px;
     }
-
-    @media (min-width: 768px) {
-      .mobile-nav {
-        display: none;
-      }
-    }
-
-    .mob-tab {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      padding: 6px 12px;
-      border-radius: 12px;
-      font-size: 0.72rem;
-      font-weight: 600;
+    .nav-btn {
+      background: transparent;
+      border: none;
       color: var(--text-muted);
-      transition: color 0.2s ease;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: bold;
+      transition: 0.2s;
     }
-
-    .mob-tab.active {
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--primary-light);
       color: var(--primary);
-      font-weight: 700;
+    }
+    .theme-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* ==================== محتوای اصلی ==================== */
-    main {
-      padding-top: 24px;
+    /* کانتینر اصلی */
+    .container {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 16px;
     }
+    .narrow { max-width: 720px; margin: 0 auto; }
 
-    .section-narrow {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    /* کارت خوش‌آمدگویی (Hero) */
-    .hero-card {
-      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #10b981 100%);
-      color: #ffffff;
-      border-radius: var(--radius-xl);
+    /* بنر داشبورد */
+    .hero {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #fff;
+      border-radius: var(--radius);
       padding: 24px;
-      box-shadow: 0 12px 28px rgba(13, 148, 136, 0.25);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
     }
-
     .hero-top {
       display: flex;
-      flex-direction: column;
-      gap: 16px;
       justify-content: space-between;
-    }
-
-    @media (min-width: 640px) {
-      .hero-top {
-        flex-direction: row;
-        align-items: center;
-      }
-    }
-
-    .hero-badge {
-      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.18);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
     }
-
-    .hero-title {
-      font-size: 1.5rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .hero-subtitle {
+    .hero h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    .hero p { font-size: 0.9rem; opacity: 0.9; }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
       font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    .hero-cta {
-      background: #ffffff;
-      color: #0f766e;
-      padding: 12px 20px;
-      border-radius: 14px;
-      font-size: 0.88rem;
-      font-weight: 800;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      transition: transform 0.2s ease, background-color 0.2s ease;
-      white-space: nowrap;
+      gap: 6px;
     }
-
-    .hero-cta:hover {
-      background: #f0fdfa;
-      transform: translateY(-1px);
+    .btn-white { background: #fff; color: #0f766e; }
+    .btn-white:hover { opacity: 0.92; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
 
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.22);
     }
-
     .stat-box {
       background: rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 12px 8px;
+      border-radius: 12px;
+      padding: 14px;
       text-align: center;
     }
+    .stat-val { font-size: 1.4rem; font-weight: bold; }
+    .stat-lbl { font-size: 0.8rem; opacity: 0.9; }
 
-    .stat-val {
-      font-size: 1.35rem;
-      font-weight: 800;
-      line-height: 1.3;
-    }
-
-    .stat-label {
-      font-size: 0.73rem;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    /* تیتر بخش‌ها */
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-      gap: 12px;
-    }
-
+    /* لیست بسته‌ها */
     .section-title {
-      font-size: 1.15rem;
-      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 10px;
     }
-
-    .section-title::before {
-      content: '';
-      width: 6px;
-      height: 22px;
-      border-radius: 999px;
-      background: var(--primary);
-      display: inline-block;
-    }
-
-    /* گرید بسته‌های درسی */
     .decks-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 16px;
     }
-
-    @media (min-width: 768px) {
-      .decks-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
     .deck-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       padding: 20px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .deck-card:hover {
-      border-color: var(--border-hover);
-      box-shadow: var(--shadow-md);
-    }
-
-    .deck-card.locked {
-      border-color: var(--warning-border);
-      background: linear-gradient(180deg, var(--bg-surface) 0%, var(--warning-bg) 100%);
-    }
-
-    .deck-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .deck-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .deck-icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .deck-card.locked .deck-icon-box {
-      background: var(--warning-bg);
-      color: var(--warning-text);
-    }
-
-    .deck-name {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .deck-desc {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      margin-top: 8px;
-    }
-
+    .deck-card.locked { border-style: dashed; border-color: var(--accent); }
+    .deck-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .deck-title { font-size: 1.05rem; font-weight: bold; }
     .badge {
+      font-size: 0.75rem;
       padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
+      border-radius: 99px;
+      font-weight: bold;
       white-space: nowrap;
     }
+    .badge-free { background: var(--primary-light); color: var(--primary); }
+    .badge-lock { background: rgba(245, 158, 11, 0.15); color: #d97706; }
+    .deck-desc { font-size: 0.85rem; color: var(--text-muted); }
+    .deck-meta { font-size: 0.8rem; color: var(--text-muted); display: flex; gap: 14px; }
+    .deck-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    .badge-teal {
-      background: var(--primary-soft);
-      color: var(--primary);
+    /* فلش‌کارت سه‌بعدی */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
     }
-
-    .badge-warn {
-      background: var(--warning-bg);
-      color: var(--warning-text);
-      border: 1px solid var(--warning-border);
-    }
-
-    .badge-success {
-      background: var(--success-bg);
-      color: var(--success-text);
-    }
-
-    .badge-danger {
-      background: var(--danger-bg);
-      color: var(--danger-text);
-    }
-
-    .deck-meta {
+    .toolbar {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 7px;
-      background: var(--bg-surface-alt);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--primary-light), var(--primary));
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    .btn-row {
-      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
+      margin-bottom: 16px;
     }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border-radius: var(--radius-md);
-      font-size: 0.84rem;
-      font-weight: 700;
-      transition: all 0.2s ease;
-    }
-
-    .btn-full {
+    select, input, textarea {
       width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.9rem;
     }
+    .toolbar select { width: auto; min-width: 200px; }
 
-    .btn-flex {
-      flex: 1;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-secondary {
-      background: var(--bg-surface-alt);
-      color: var(--text-primary);
-    }
-
-    .btn-secondary:hover {
-      background: var(--border-color);
-    }
-
-    .btn-warning {
-      background: #f59e0b;
-      color: #ffffff;
-    }
-
-    .btn-warning:hover {
-      background: #d97706;
-    }
-
-    .btn-success-soft {
-      background: var(--success-bg);
-      color: var(--success-text);
-      border: 1px solid var(--success-border);
-    }
-
-    .btn-danger-soft {
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      border: 1px solid var(--danger-border);
-    }
-
-    /* ==================== بخش فلش‌کارت سه‌بعدی ==================== */
-    .toolbar-row {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    @media (min-width: 640px) {
-      .toolbar-row {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .select-input, .text-input, .textarea-input {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      font-size: 0.88rem;
-      color: var(--text-primary);
-      outline: none;
-      transition: border-color 0.2s ease;
-    }
-
-    .select-input:focus, .text-input:focus, .textarea-input:focus {
-      border-color: var(--primary);
-    }
-
-    .card-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 18px;
-    }
-
-    .fc-scene {
-      perspective: 1100px;
-      width: 100%;
-      min-height: 340px;
-      margin-bottom: 18px;
+    .scene {
+      perspective: 1000px;
+      height: 310px;
+      margin: 16px 0;
       cursor: pointer;
-      user-select: none;
     }
-
-    .fc-card {
+    .fc-inner {
       position: relative;
       width: 100%;
-      min-height: 340px;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      height: 100%;
+      transition: transform 0.55s;
       transform-style: preserve-3d;
     }
-
-    .fc-card.is-flipped {
-      transform: rotateY(180deg);
-    }
-
+    .fc-inner.flipped { transform: rotateY(180deg); }
     .fc-face {
       position: absolute;
       inset: 0;
       backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      background: var(--bg-surface);
-      border: 2px solid var(--border-color);
-      border-radius: var(--radius-xl);
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
       padding: 24px;
-      box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow);
       overflow-y: auto;
     }
-
-    .fc-face-back {
+    .fc-back {
       transform: rotateY(180deg);
       border-color: var(--primary);
     }
-
-    .fc-face-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .fc-question {
-      font-size: 1.15rem;
-      font-weight: 800;
-      text-align: center;
-      margin: auto 0;
-      padding: 16px 0;
-      line-height: 1.8;
-    }
-
-    .fc-answer {
-      font-size: 1rem;
-      font-weight: 700;
-      white-space: pre-line;
-      margin-bottom: 14px;
-      line-height: 1.8;
-    }
-
-    .pearl-box {
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      border-radius: 14px;
-      padding: 14px;
-      color: var(--warning-text);
-      font-size: 0.84rem;
-    }
-
-    .pearl-title {
-      font-weight: 800;
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .fc-hint {
-      text-align: center;
+    .fc-label {
       font-size: 0.78rem;
-      font-weight: 700;
       color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      font-weight: bold;
+      margin-bottom: 12px;
     }
-
-    .fc-actions-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .fc-rate-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .fc-nav-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    /* ==================== بخش آزمون‌ساز ==================== */
-    .quiz-option {
-      width: 100%;
-      text-align: right;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 2px solid var(--border-color);
-      background: var(--bg-surface-alt);
-      font-size: 0.9rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-      transition: all 0.2s ease;
-    }
-
-    .quiz-option:hover:not(:disabled) {
-      border-color: var(--primary);
-    }
-
-    .quiz-option.correct {
-      background: var(--success-bg);
-      border-color: var(--success-border);
-      color: var(--success-text);
-    }
-
-    .quiz-option.wrong {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger-text);
-    }
-
-    .quiz-option.dimmed {
-      opacity: 0.5;
-    }
-
-    .opt-num {
-      width: 28px;
-      height: 28px;
+    .fc-text { font-size: 1.05rem; font-weight: bold; }
+    .hy-box {
+      margin-top: 16px;
+      background: rgba(245, 158, 11, 0.12);
+      border-right: 4px solid var(--accent);
+      padding: 10px 14px;
       border-radius: 8px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      text-align: right;
+      width: 100%;
+    }
+    .fc-controls {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .explanation-box {
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-soft-border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 14px;
-      font-size: 0.86rem;
-    }
-
-    .explanation-title {
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* ==================== بخش افزودن محتوا و پشتیبان‌گیری ==================== */
-    .segmented-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--bg-surface-alt);
-      padding: 6px;
-      border-radius: 14px;
-      margin-bottom: 18px;
-    }
-
-    .seg-btn {
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      transition: all 0.2s ease;
-    }
-
-    .seg-btn.active {
-      background: var(--bg-surface);
-      color: var(--primary);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text-secondary);
-    }
-
-    .options-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
+      justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    @media (min-width: 640px) {
-      .options-grid-2 {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .backup-box {
-      background: var(--bg-surface);
-      border: 1px dashed var(--border-hover);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .backup-actions {
-      display: flex;
       flex-wrap: wrap;
-      gap: 10px;
     }
 
-    /* ==================== مودال و اعلان شناور ==================== */
+    /* آزمون‌ساز */
+    .q-text { font-size: 1.05rem; font-weight: bold; margin-bottom: 16px; }
+    .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .opt-btn {
+      text-align: right;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); }
+    .opt-btn.correct { background: rgba(16, 185, 129, 0.15); border-color: var(--success); color: var(--success); font-weight: bold; }
+    .opt-btn.wrong { background: rgba(239, 68, 68, 0.15); border-color: var(--danger); color: var(--danger); }
+    .exp-box {
+      background: var(--primary-light);
+      border-right: 4px solid var(--primary);
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+
+    /* فرم افزودن محتوا */
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 6px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tab-btn { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; font-weight: bold; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* مودال و توست */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 60;
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.6);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      z-index: 100;
     }
-
-    .modal-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-xl);
-      max-width: 440px;
-      width: 100%;
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
       padding: 24px;
-      box-shadow: var(--shadow-lg);
+      max-width: 420px;
+      width: 100%;
+      box-shadow: var(--shadow);
     }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
     .toast {
       position: fixed;
-      top: 80px;
+      bottom: 80px;
       left: 50%;
-      transform: translateX(-50%) translateY(-10px);
-      z-index: 70;
-      background: var(--text-primary);
-      color: var(--bg-surface);
-      padding: 12px 20px;
-      border-radius: 14px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      box-shadow: var(--shadow-lg);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      text-align: center;
-      max-width: 90%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-size: 0.88rem;
+      z-index: 200;
+      box-shadow: var(--shadow);
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    /* منوی موبایل */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 8px;
+      z-index: 50;
+      justify-content: space-around;
     }
-
-    .center-box {
-      text-align: center;
-      padding: 32px 20px;
+    .mobile-nav button {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
     }
+    .mobile-nav button.active { color: var(--primary); background: var(--primary-light); }
 
-    .score-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      max-width: 300px;
-      margin: 20px auto;
-    }
-
-    .score-pill {
-      background: var(--bg-surface-alt);
-      border-radius: 14px;
-      padding: 14px;
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .mobile-nav { display: flex; }
+      .stats-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ==================== هدر اصلی ==================== -->
+  <!-- هدر -->
   <header class="topbar">
-    <div class="container topbar-inner">
-      <button class="brand" onclick="navigate('dashboard')">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-            <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>
-          </svg>
+    <div class="topbar-inner">
+      <div class="brand" onclick="navigate('dashboard')">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
         </div>
-        <div>
-          <span class="brand-title">مدکارت</span>
-          <span class="brand-sub">دستیار مطالعه پزشکی</span>
-        </div>
-      </button>
-
-      <nav class="desktop-nav" aria-label="منوی اصلی">
-        <button class="nav-tab" id="nav-desk-dashboard" onclick="navigate('dashboard')">داشبورد</button>
-        <button class="nav-tab" id="nav-desk-flashcards" onclick="navigate('flashcards')">فلش‌کارت‌ها</button>
-        <button class="nav-tab" id="nav-desk-quiz" onclick="navigate('quiz')">آزمون‌ساز</button>
-        <button class="nav-tab" id="nav-desk-add" onclick="navigate('add')">افزودن محتوا</button>
+        <span>مدکارت | MedCard</span>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-view="dashboard" onclick="navigate('dashboard')">داشبورد</button>
+        <button class="nav-btn" data-view="flashcards" onclick="navigate('flashcards')">فلش‌کارت‌ها</button>
+        <button class="nav-btn" data-view="quiz" onclick="navigate('quiz')">آزمون‌ساز</button>
+        <button class="nav-btn" data-view="add" onclick="navigate('add')">افزودن محتوا</button>
       </nav>
-
-      <button class="theme-btn" onclick="toggleTheme()" aria-label="تغییر حالت شب و روز" title="تغییر حالت شب و روز">
-        <svg id="icon-sun" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-        </svg>
-        <svg id="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-        </svg>
+      <button class="theme-btn" onclick="toggleTheme()" title="تغییر حالت شب و روز" aria-label="حالت شب">
+        <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
   </header>
 
-  <!-- ==================== محتوای اصلی ==================== -->
   <main class="container">
-
     <!-- ۱. داشبورد -->
     <section id="view-dashboard">
-      <div class="hero-card">
+      <div class="hero">
         <div class="hero-top">
           <div>
-            <span class="hero-badge">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
-              نسخه کاملاً مستقل (بدون نیاز به فیلترشکن)
-            </span>
-            <h1 class="hero-title">سلام همکار آینده!</h1>
-            <p class="hero-subtitle">آماده‌ای امروز نکات طلایی (High-Yield) رو مرور کنی؟</p>
+            <h1>سلام همکار آینده!</h1>
+            <p>آماده‌ای امروز نکات طلایی (High-Yield) را مرور کنی؟</p>
           </div>
-          <button class="hero-cta" onclick="startFlashcards('all')">
-            شروع مرور سریع
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
-          </button>
+          <button class="btn btn-white" onclick="startQuickReview()">شروع مرور سریع</button>
         </div>
-
         <div class="stats-grid">
           <div class="stat-box">
-            <div class="stat-val" id="stat-studied">0</div>
-            <div class="stat-label">کارت مرور شده</div>
+            <div class="stat-val" id="stat-reviewed">0</div>
+            <div class="stat-lbl">کارت مرور شده</div>
           </div>
           <div class="stat-box">
             <div class="stat-val" id="stat-mastery">0%</div>
-            <div class="stat-label">درصد تسلط</div>
+            <div class="stat-lbl">درصد تسلط</div>
           </div>
           <div class="stat-box">
-            <div class="stat-val" id="stat-streak">1 روز</div>
-            <div class="stat-label">استمرار مطالعه</div>
+            <div class="stat-val" id="stat-quizzes">0</div>
+            <div class="stat-lbl">تست پاسخ داده شده</div>
           </div>
         </div>
       </div>
 
-      <div class="section-header">
-        <h2 class="section-title">بسته‌ها و دروس پزشکی</h2>
-        <button class="btn btn-secondary" onclick="navigate('add')" style="padding: 7px 12px; font-size: 0.78rem;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-          افزودن کارت جدید
-        </button>
+      <div class="section-title">
+        <span>بسته‌ها و دروس پزشکی</span>
+        <button class="btn btn-outline" style="padding:6px 12px;font-size:0.82rem" onclick="navigate('add')">+ افزودن کارت جدید</button>
       </div>
-
       <div id="decks-grid" class="decks-grid"></div>
     </section>
 
     <!-- ۲. فلش‌کارت سه‌بعدی -->
-    <section id="view-flashcards" class="hidden section-narrow">
-      <div class="toolbar-row">
-        <div>
-          <h2 class="section-title">مرور هوشمند فلش‌کارت</h2>
-          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">برای دیدن پاسخ و نکته بالینی روی کارت کلیک کنید</p>
-        </div>
-        <div style="min-width: 210px;">
-          <select id="fc-deck-filter" class="select-input" onchange="changeFlashcardDeck(this.value)"></select>
-        </div>
+    <section id="view-flashcards" class="hidden narrow">
+      <div class="toolbar">
+        <select id="fc-deck-select" onchange="loadFlashcardDeck(this.value)"></select>
+        <span id="fc-counter" style="font-size:0.88rem;color:var(--text-muted);font-weight:bold">0 / 0</span>
       </div>
 
-      <div class="card-panel">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.8rem; font-weight: 700;">
-          <span id="fc-counter" style="color: var(--text-secondary);">کارت 1 از 10</span>
-          <span id="fc-status-badge" class="badge badge-teal">جدید</span>
-        </div>
-        <div class="progress-track">
-          <div id="fc-progress-bar" class="progress-fill" style="width: 10%;"></div>
-        </div>
-      </div>
-
-      <div id="fc-workspace">
-        <div class="fc-scene" onclick="flipCard()">
-          <div id="fc-card-inner" class="fc-card">
-            <!-- روی کارت -->
-            <div class="fc-face">
-              <div class="fc-face-top">
-                <span id="fc-subject-tag" class="badge badge-teal">قلب و عروق</span>
-                <span style="font-size: 0.75rem; color: var(--text-muted);">روی کارت (سوال)</span>
-              </div>
-              <div id="fc-front-text" class="fc-question"></div>
-              <div class="fc-hint">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-                برای مشاهده پاسخ ضربه بزنید
-              </div>
-            </div>
-
-            <!-- پشت کارت -->
-            <div class="fc-face fc-face-back">
-              <div class="fc-face-top">
-                <span class="badge badge-success">پاسخ علمی</span>
-                <span style="font-size: 0.75rem; color: var(--text-muted);">پشت کارت</span>
-              </div>
-              <div style="margin: auto 0; padding: 12px 0;">
-                <div id="fc-back-text" class="fc-answer"></div>
-                <div id="fc-pearl-box" class="pearl-box">
-                  <div class="pearl-title">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
-                    نکته بالینی (High-Yield):
-                  </div>
-                  <div id="fc-pearl-text"></div>
-                </div>
-              </div>
-              <div style="text-align: center; font-size: 0.75rem; color: var(--text-muted);">میزان تسلط خود را در پایین ثبت کنید</div>
-            </div>
+      <div class="scene" onclick="flipCard()">
+        <div id="fc-inner" class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-label">سوال (برای دیدن پاسخ کلیک کنید)</div>
+            <div id="fc-front-text" class="fc-text"></div>
           </div>
-        </div>
-
-        <div class="fc-actions-bar">
-          <div class="fc-rate-grid">
-            <button class="btn btn-danger-soft" onclick="rateCard('review')">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-              نیاز به مرور
-            </button>
-            <button class="btn btn-success-soft" onclick="rateCard('mastered')">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
-              مسلط شدم
-            </button>
-          </div>
-          <div class="fc-nav-row">
-            <button class="btn btn-secondary" id="fc-prev-btn" onclick="prevFlashcard()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
-              کارت قبلی
-            </button>
-            <button class="btn btn-secondary" id="fc-next-btn" onclick="nextFlashcard()">
-              کارت بعدی
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
-            </button>
+          <div class="fc-face fc-back">
+            <div class="fc-label">پاسخ</div>
+            <div id="fc-back-text" class="fc-text"></div>
+            <div id="fc-hy-box" class="hy-box hidden"></div>
           </div>
         </div>
       </div>
 
-      <div id="fc-empty" class="hidden card-panel center-box">
-        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 8px;">مرور این بسته به پایان رسید!</h3>
-        <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 18px;">تمام فلش‌کارت‌های این بخش را بررسی کردید. می‌توانید دوباره مرور کنید یا وارد آزمون شوید.</p>
-        <div class="btn-row" style="justify-content: center;">
-          <button class="btn btn-primary" onclick="restartFlashcards()">مرور مجدد</button>
-          <button class="btn btn-secondary" onclick="navigate('dashboard')">بازگشت به داشبورد</button>
+      <div class="fc-controls">
+        <button class="btn btn-outline" onclick="prevCard()">کارت قبلی</button>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-danger" onclick="rateCard(false)">نیاز به مرور</button>
+          <button class="btn btn-success" onclick="rateCard(true)">بلد بودم</button>
         </div>
+        <button class="btn btn-outline" onclick="nextCard()">کارت بعدی</button>
       </div>
     </section>
 
     <!-- ۳. آزمون‌ساز -->
-    <section id="view-quiz" class="hidden section-narrow">
-      <div id="quiz-setup">
-        <div style="margin-bottom: 16px;">
-          <h2 class="section-title">آزمون‌ساز چهارگزینه‌ای</h2>
-          <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">درس مورد نظر را انتخاب کنید تا آزمون با پاسخ تشریحی شروع شود</p>
-        </div>
-        <div id="quiz-deck-list" class="decks-grid"></div>
+    <section id="view-quiz" class="hidden narrow">
+      <div class="toolbar">
+        <select id="qz-deck-select" onchange="startQuiz(this.value)"></select>
+        <span id="qz-counter" style="font-size:0.88rem;color:var(--text-muted);font-weight:bold"></span>
       </div>
 
-      <div id="quiz-active" class="hidden">
-        <div class="card-panel" style="display: flex; align-items: center; justify-content: space-between;">
-          <div>
-            <div id="quiz-deck-title" style="font-size: 0.78rem; font-weight: 700; color: var(--primary);"></div>
-            <div id="quiz-q-counter" style="font-size: 0.95rem; font-weight: 800;">سوال 1 از 4</div>
-          </div>
-          <button class="btn btn-secondary" onclick="exitQuiz()" style="padding: 7px 12px; font-size: 0.78rem;">خروج از آزمون</button>
-        </div>
-
-        <div class="card-panel">
-          <p id="quiz-question-text" style="font-size: 1.02rem; font-weight: 800; margin-bottom: 18px; line-height: 1.8;"></p>
-          <div id="quiz-options"></div>
-          <div id="quiz-explanation-box" class="hidden explanation-box">
-            <div class="explanation-title">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
-              پاسخ تشریحی:
-            </div>
-            <div id="quiz-explanation-text"></div>
-          </div>
-        </div>
-
-        <div style="display: flex; justify-content: flex-end;">
-          <button id="quiz-next-btn" class="hidden btn btn-primary" onclick="nextQuizQuestion()">سوال بعدی</button>
-        </div>
+      <div id="qz-card" class="panel">
+        <div id="qz-question" class="q-text"></div>
+        <div id="qz-options" class="options-list"></div>
+        <div id="qz-explanation" class="exp-box hidden"></div>
+        <button id="qz-next-btn" class="btn btn-primary hidden" style="width:100%" onclick="nextQuestion()">سوال بعدی</button>
       </div>
 
-      <div id="quiz-result" class="hidden card-panel center-box">
-        <h3 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 6px;">کارنامه پایان آزمون</h3>
-        <p id="quiz-result-msg" style="font-size: 0.88rem; color: var(--text-secondary);"></p>
-        <div class="score-grid">
-          <div class="score-pill">
-            <div id="quiz-score-num" style="font-size: 1.4rem; font-weight: 800; color: var(--primary);">0 / 0</div>
-            <div style="font-size: 0.75rem; color: var(--text-muted);">پاسخ صحیح</div>
-          </div>
-          <div class="score-pill">
-            <div id="quiz-score-pct" style="font-size: 1.4rem; font-weight: 800; color: var(--primary-light);">0%</div>
-            <div style="font-size: 0.75rem; color: var(--text-muted);">درصد تسلط</div>
-          </div>
-        </div>
-        <div class="btn-row" style="justify-content: center;">
-          <button class="btn btn-primary" onclick="retryQuiz()">آزمون مجدد</button>
-          <button class="btn btn-secondary" onclick="exitQuiz()">انتخاب درس دیگر</button>
-        </div>
+      <div id="qz-result" class="panel hidden" style="text-align:center">
+        <h2 style="margin-bottom:8px">پایان آزمون!</h2>
+        <p id="qz-score-text" style="font-size:1.1rem;margin-bottom:16px;color:var(--primary);font-weight:bold"></p>
+        <button class="btn btn-primary" onclick="startQuiz(currentQuizDeckId)">شروع مجدد آزمون</button>
       </div>
     </section>
 
     <!-- ۴. افزودن محتوا و پشتیبان‌گیری -->
-    <section id="view-add" class="hidden section-narrow">
-      <div style="margin-bottom: 16px;">
-        <h2 class="section-title">افزودن محتوا و پشتیبان‌گیری</h2>
-        <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">بدون کدنویسی کارت و تست جدید بسازید؛ همه چیز در مرورگر شما ذخیره می‌شود.</p>
-      </div>
+    <section id="view-add" class="hidden narrow">
+      <div class="panel">
+        <div class="tabs">
+          <button id="tab-fc" class="tab-btn active" onclick="switchAddTab('fc')">افزودن فلش‌کارت</button>
+          <button id="tab-qz" class="tab-btn" onclick="switchAddTab('qz')">افزودن تست چهارگزینه‌ای</button>
+        </div>
 
-      <div class="segmented-tabs">
-        <button id="tab-add-fc" class="seg-btn active" onclick="switchAddTab('fc')">+ فلش‌کارت جدید</button>
-        <button id="tab-add-quiz" class="seg-btn" onclick="switchAddTab('quiz')">+ تست چهارگزینه‌ای</button>
-      </div>
+        <div class="form-group">
+          <label>انتخاب درس:</label>
+          <select id="add-deck-select"></select>
+        </div>
 
-      <!-- فرم فلش‌کارت -->
-      <form id="form-add-fc" class="card-panel" onsubmit="handleAddFlashcard(event)">
-        <div class="form-group">
-          <label class="form-label" for="add-fc-deck">انتخاب درس</label>
-          <select id="add-fc-deck" class="select-input" required></select>
+        <!-- فرم فلش‌کارت -->
+        <div id="form-fc">
+          <div class="form-group">
+            <label>روی کارت (سوال یا اصطلاح):</label>
+            <textarea id="in-fc-front" rows="2" placeholder="مثلاً: تریاد بک در تامپوناد قلبی چیست؟"></textarea>
+          </div>
+          <div class="form-group">
+            <label>پشت کارت (پاسخ):</label>
+            <textarea id="in-fc-back" rows="2" placeholder="افت فشار خون، اتساع وریدهای گردنی (JVD)، صداهای قلبی گنگ"></textarea>
+          </div>
+          <div class="form-group">
+            <label>نکته بالینی (High-Yield) - اختیاری:</label>
+            <input id="in-fc-hy" type="text" placeholder="درمان اورژانسی: پریکاردیوسنتز">
+          </div>
+          <button class="btn btn-primary" style="width:100%" onclick="saveNewFlashcard()">ذخیره فلش‌کارت</button>
         </div>
-        <div class="form-group">
-          <label class="form-label" for="add-fc-front">روی کارت (سوال یا عنوان نکته)</label>
-          <textarea id="add-fc-front" class="textarea-input" rows="2" required placeholder="مثلاً: علائم اصلی سندرم هورنر چیست؟"></textarea>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="add-fc-back">پشت کارت (پاسخ علمی)</label>
-          <textarea id="add-fc-back" class="textarea-input" rows="3" required placeholder="مثلاً: پتوز، میوز و آنهیدروز یک‌طرفه صورت..."></textarea>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="add-fc-pearl">نکته بالینی / High-Yield (اختیاری)</label>
-          <input id="add-fc-pearl" class="text-input" type="text" placeholder="مثلاً: در تومور پانکوست (قله ریه) دیده می‌شود." />
-        </div>
-        <button type="submit" class="btn btn-primary btn-full">ذخیره فلش‌کارت</button>
-      </form>
 
-      <!-- فرم تست -->
-      <form id="form-add-quiz" class="hidden card-panel" onsubmit="handleAddQuiz(event)">
-        <div class="form-group">
-          <label class="form-label" for="add-q-deck">انتخاب درس</label>
-          <select id="add-q-deck" class="select-input" required></select>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="add-q-text">صورت سوال</label>
-          <textarea id="add-q-text" class="textarea-input" rows="2" required placeholder="صورت سوال بالینی یا تئوری را بنویسید..."></textarea>
-        </div>
-        <div class="options-grid-2">
-          <div>
-            <label class="form-label" for="add-q-opt0">گزینه ۱</label>
-            <input id="add-q-opt0" class="text-input" type="text" required />
+        <!-- فرم تست -->
+        <div id="form-qz" class="hidden">
+          <div class="form-group">
+            <label>صورت سوال:</label>
+            <textarea id="in-qz-q" rows="2" placeholder="صورت سوال یا کیس بالینی را بنویسید..."></textarea>
           </div>
-          <div>
-            <label class="form-label" for="add-q-opt1">گزینه ۲</label>
-            <input id="add-q-opt1" class="text-input" type="text" required />
+          <div class="form-group"><label>گزینه ۱:</label><input id="in-qz-o0" type="text"></div>
+          <div class="form-group"><label>گزینه ۲:</label><input id="in-qz-o1" type="text"></div>
+          <div class="form-group"><label>گزینه ۳:</label><input id="in-qz-o2" type="text"></div>
+          <div class="form-group"><label>گزینه ۴:</label><input id="in-qz-o3" type="text"></div>
+          <div class="form-group">
+            <label>گزینه صحیح:</label>
+            <select id="in-qz-ans">
+              <option value="0">گزینه ۱</option>
+              <option value="1">گزینه ۲</option>
+              <option value="2">گزینه ۳</option>
+              <option value="3">گزینه ۴</option>
+            </select>
           </div>
-          <div>
-            <label class="form-label" for="add-q-opt2">گزینه ۳</label>
-            <input id="add-q-opt2" class="text-input" type="text" required />
+          <div class="form-group">
+            <label>پاسخ تشریحی:</label>
+            <textarea id="in-qz-exp" rows="2"></textarea>
           </div>
-          <div>
-            <label class="form-label" for="add-q-opt3">گزینه ۴</label>
-            <input id="add-q-opt3" class="text-input" type="text" required />
-          </div>
+          <button class="btn btn-primary" style="width:100%" onclick="saveNewQuiz()">ذخیره تست</button>
         </div>
-        <div class="form-group">
-          <label class="form-label" for="add-q-correct">گزینه صحیح</label>
-          <select id="add-q-correct" class="select-input">
-            <option value="0">گزینه ۱</option>
-            <option value="1">گزینه ۲</option>
-            <option value="2">گزینه ۳</option>
-            <option value="3">گزینه ۴</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="add-q-exp">پاسخ تشریحی</label>
-          <textarea id="add-q-exp" class="textarea-input" rows="2" required placeholder="توضیح علمی علت درستی گزینه صحیح..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary btn-full">ذخیره تست در بانک سوالات</button>
-      </form>
 
-      <!-- پنل پشتیبان‌گیری JSON -->
-      <div class="backup-box">
-        <div>
-          <h3 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 4px;">مدیریت فایل پشتیبان (JSON)</h3>
-          <p style="font-size: 0.8rem; color: var(--text-secondary);">می‌توانید از کارت‌ها و تست‌های خود خروجی بگیرید یا فایل پشتیبان قبلی را بازیابی کنید.</p>
-        </div>
-        <div class="backup-actions">
-          <button class="btn btn-primary" onclick="exportData()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-            دانلود فایل پشتیبان (JSON)
-          </button>
-          <button class="btn btn-secondary" onclick="triggerImport()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
-            بازیابی از فایل پشتیبان (JSON)
-          </button>
-          <button class="btn btn-danger-soft" onclick="openResetModal()">بازنشانی اولیه</button>
-          <input id="import-file-input" type="file" accept=".json" class="hidden" onchange="handleImportFile(event)" />
+        <hr style="margin:20px 0;border:none;border-top:1px solid var(--border)">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-outline" style="flex:1" onclick="exportData()">دانلود فایل پشتیبان (JSON)</button>
+          <button class="btn btn-outline" style="flex:1;color:var(--danger)" onclick="resetAllData()">بازنشانی به حالت اولیه</button>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- ==================== نوار ناوبری پایین موبایل ==================== -->
-  <nav class="mobile-nav" aria-label="منوی موبایل">
-    <button class="mob-tab" id="nav-mob-dashboard" onclick="navigate('dashboard')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      داشبورد
-    </button>
-    <button class="mob-tab" id="nav-mob-flashcards" onclick="navigate('flashcards')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="M3 10h18"/></svg>
-      فلش‌کارت
-    </button>
-    <button class="mob-tab" id="nav-mob-quiz" onclick="navigate('quiz')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      آزمون
-    </button>
-    <button class="mob-tab" id="nav-mob-add" onclick="navigate('add')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
-      افزودن
-    </button>
+  <!-- منوی موبایل -->
+  <nav class="mobile-nav">
+    <button class="active" data-view="dashboard" onclick="navigate('dashboard')">داشبورد</button>
+    <button data-view="flashcards" onclick="navigate('flashcards')">فلش‌کارت</button>
+    <button data-view="quiz" onclick="navigate('quiz')">آزمون</button>
+    <button data-view="add" onclick="navigate('add')">افزودن</button>
   </nav>
 
-  <!-- ==================== مودال فعال‌سازی نسخه ویژه ==================== -->
-  <div id="premium-modal" class="hidden modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-header">
-        <span class="badge badge-warn">نسخه ویژه</span>
-        <button onclick="closePremiumModal()" style="font-size: 1.4rem; color: var(--text-muted);">&times;</button>
-      </div>
-      <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 8px;">پکیج جامع پره‌انترنی</h3>
-      <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 14px;">
-        برای باز کردن قفل ۳ فلش‌کارت طلایی و ۲ کیس بالینی ویژه پره‌انترنی، کد فعال‌سازی را وارد کنید.
+  <!-- مودال فعال‌سازی اشتراک -->
+  <div id="premium-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 style="margin-bottom:8px">فعال‌سازی بسته ویژه</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px">
+        برای باز کردن «پکیج جامع پره‌انترنی» کد فعال‌سازی را وارد کنید.<br>
+        (کد آزمایشی برای تست: <strong>MED2026</strong>)
       </p>
-      <div class="explanation-box" style="margin-top: 0; margin-bottom: 14px; padding: 12px;">
-        کد فعال‌سازی آزمایشی: <strong style="font-family: monospace; letter-spacing: 1px;">MED2026</strong>
-      </div>
-      <div class="form-group">
-        <input id="activation-code-input" class="text-input" type="text" dir="ltr" placeholder="MED2026" style="text-align: center; font-weight: 800; letter-spacing: 2px;" />
-      </div>
-      <button class="btn btn-primary btn-full" onclick="verifyActivationCode()">فعال‌سازی بسته ویژه</button>
-    </div>
-  </div>
-
-  <!-- ==================== مودال تایید بازنشانی ==================== -->
-  <div id="reset-modal" class="hidden modal-backdrop">
-    <div class="modal-box center-box">
-      <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 8px;">بازنشانی تمام اطلاعات؟</h3>
-      <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 18px;">با این کار تمام پیشرفت‌ها و کارت‌های شخصی پاک شده و برنامه به حالت اولیه برمی‌گردد.</p>
-      <div class="btn-row">
-        <button class="btn btn-danger-soft btn-flex" onclick="confirmResetData()">بله، بازنشانی شود</button>
-        <button class="btn btn-secondary btn-flex" onclick="closeResetModal()">انصراف</button>
+      <input id="premium-code" type="text" placeholder="کد فعال‌سازی را وارد کنید..." style="margin-bottom:12px;text-align:center;direction:ltr">
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-primary" style="flex:1" onclick="unlockPremium()">فعال‌سازی</button>
+        <button class="btn btn-outline" onclick="closePremiumModal()">انصراف</button>
       </div>
     </div>
   </div>
 
-  <!-- اعلان شناور (Toast) -->
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast hidden"></div>
 
   <script>
-    // ==================== آیکون‌های برداری داخلی (SVG) ====================
-    const ICONS = {
-      cardio: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5
+    const DEFAULT_DECKS = [
+      {
+        id: 'cardio',
+        title: 'قلب و عروق (داخلی)',
+        desc: 'نکات طلایی ECG، تامپوناد، اندوکاردیت و نارسایی قلبی',
+        locked: false,
+        flashcards: [
+          { front: 'تریاد بک (Beck\'s Triad) در تامپوناد قلبی شامل چه مواردی است؟', back: '۱. افت فشار خون (Hypotension)\n۲. اتساع وریدهای ژوگولار (JVD)\n۳. صداهای قلبی گنگ و دور (Muffled heart sounds)', hy: 'یافته کلاسیک ECG در تامپوناد: Electrical Alternans و Low Voltage QRS' },
+          { front: 'شایع‌ترین علت اندوکاردیت حاد در مصرف‌کنندگان مواد تزریقی (IVDU) چیست؟', back: 'استافیلوکوکوس اورئوس (Staphylococcus aureus) با درگیری شایع دریچه تریکوسپید', hy: 'در معاینه، سوفل هولوسیستولیک که با دم عمیق تشدید می‌شود (علامت Carvallo) دیده می‌شود.' },
+          { front: 'اولین تغییر ECG در هیپرکالمی چیست؟', back: 'موج T بلند و نوک‌تیز (Peaked T wave)', hy: 'اولین اقدام درمانی برای محافظت از قلب در تغییرات ECG ناشی از هیپرکالمی: تزریق کلسیم گلوکونات وریدی.' }
+        ],
+        quizzes: [
+          { q: 'بیمار ۵۸ ساله با درد قفسه سینه و ST-Elevation در لیدهای II, III, aVF مراجعه کرده است. کدام شریان کرونری به احتمال زیاد مسدود شده است؟', options: ['LAD', 'RCA', 'LCX', 'Left Main'], ans: 1, exp: 'لیدهای II, III و aVF نشان‌دهنده انفارکتوس تحتانی (Inferior MI) هستند که در اکثر افراد ناشی از انسداد شریان کرونری راست (RCA) است.' },
+          { q: 'کدام دسته دارویی در نارسایی قلبی با کسر جهشی کاهش‌یافته (HFrEF) باعث کاهش مرگ‌ومیر (Mortality) نمی‌شود؟', options: ['ACE Inhibitors', 'Beta-Blockers', 'Loop Diuretics (فوروزماید)', 'Spironolactone'], ans: 2, exp: 'دیورتیک‌های لوپ (مثل فوروزماید) فقط علائم احتقانی را بهبود می‌بخشند و تاثیری بر کاهش مرگ‌ومیر ندارند.' }
+        ]
+      },
+      {
+        id: 'pharma',
+        title: 'فارماکولوژی پایه',
+        desc: 'آنتی‌دوت‌ها، عوارض دارویی کلیدی و دیورتیک‌ها',
+        locked: false,
+        flashcards: [
+          { front: 'آنتی‌دوت مسمومیت با استامینوفن چیست و مکانیسم آن کدام است؟', back: 'N-Acetylcysteine (NAC)؛ با بازسازی ذخایر گلوتاتیون کبدی باعث خنثی‌سازی متابولیت سمی NAPQI می‌شود.', hy: 'بیشترین اثربخشی NAC در ۸ ساعت اول پس از مصرف استامینوفن است.' },
+          { front: 'آنتی‌دوت هپارین و وارفارین به ترتیب چیست؟', back: 'هپارین: پروتامین سولفات\nوارفارین: ویتامین K (و در خونریزی شدید PCC یا FFP)', hy: 'پایش هپارین با aPTT و پایش وارفارین با PT/INR انجام می‌شود.' }
+        ],
+        quizzes: [
+          { q: 'بیماری پس از شروع داروی ضد فشار خون دچار سرفه خشک مزمن شده است. مکانیسم این عارضه چیست؟', options: ['افزایش آنژیوتانسین II', 'تجمع برادی‌کینین', 'تحریک گیرنده‌های بتا-۲', 'کاهش آلدوسترون'], ans: 1, exp: 'مهارکننده‌های ACE (مثل کاپتوپریل و انالاپریل) از تجزیه برادی‌کینین جلوگیری می‌کنند که تجمع آن باعث سرفه خشک و آنژیوادم می‌شود.' }
+        ]
+      },
+      {
+        id: 'abg',
+        title: 'اورژانس و تفسیر ABG',
+        desc: 'فرمول وینتر، آنیون گپ، شوک و اسکور CURB-65',
+        locked: false,
+        flashcards: [
+          { front: 'فرمول وینتر (Winter\'s Formula) برای بررسی جبران تنفسی در اسیدوز متابولیک چیست؟', back: 'Expected PaCO2 = (1.5 × HCO3) + 8 ± 2', hy: 'اگر PaCO2 واقعی بیمار از مقدار محاسبه‌شده بالاتر باشد، اسیدوز تنفسی همزمان وجود دارد.' },
+          { front: 'معیارهای اسکور CURB-65 برای تصمیم‌گیری بستری در پنومونی چیست؟', back: 'Confusion (گیجی)، Urea > 19، Respiratory rate ≥ 30، Blood pressure < 90/60، سن ≥ 65 سال', hy: 'امتیاز ۰ تا ۱: درمان سرپایی | امتیاز ۲: بستری در بخش | امتیاز ۳ یا بیشتر: بررسی بستری در ICU' }
+        ],
+        quizzes: [
+          { q: 'در بیمار با pH=7.25، HCO3=14 و PaCO2=30، اختلال اسید و باز کدام است؟', options: ['اسیدوز متابولیک جبران‌شده', 'اسیدوز متابولیک با جبران تنفسی مناسب', 'اسیدوز تنفسی حاد', 'آلکالوز متابولیک'], ans: 1, exp: 'طبق فرمول وینتر: (1.5 × 14) + 8 = 29 ± 2 (بازه ۲۷ تا ۳۱). چون PaCO2 بیمار ۳۰ است، جبران تنفسی کاملاً مناسب است.' }
+        ]
+      },
+      {
+        id: 'preintern',
+        title: 'پکیج جامع پره‌انترنی (نسخه ویژه)',
+        desc: 'کیس‌ها و نکات پرتکرار آزمون جامع پره‌انترنی و دستیاری',
+        locked: true,
+        flashcards: [
+          { front: 'اقدام اولیه در بیمار دچار پنوموتوراکس فشارنده (Tension Pneumothorax) چیست؟', back: 'دکمپرشن فوری با سوزن (Needle Decompression) قبل از گرفتن عکس قفسه سینه (CXR)', hy: 'تشخیص پنوموتوراکس فشارنده کاملاً بالینی است و هرگز نباید برای گرافی معطل شد.' }
+        ],
+        quizzes: [
+          { q: 'نوزاد ۳ هفته‌ای با استفراغ‌های جهنده غیرصفراوی پس از هر بار شیر خوردن و توده زیتونی‌شکل در اپی‌گاستر مراجعه کرده است. اختلال الکترولیتی کلاسیک چیست؟', options: ['اسیدوز متابولیک هیپرکلرمیک', 'آلکالوز متابولیک هیپوکلرمیک هیپوکالمیک', 'اسیدوز تنفسی', 'آلکالوز تنفسی'], ans: 1, exp: 'تنگی هیپرتروفیک پیلور به دلیل از دست رفتن اسید معده (HCl) باعث آلکالوز متابولیک هیپوکلرمیک و هیپوکالمیک می‌شود.' }
+        ]
+      }
+    ];
+
+    let state = {
+      decks: [],
+      stats: { reviewed: 0, mastered: 0, quizzes: 0 },
+      premiumUnlocked: false,
+      dark: false
+    };
+
+    let currentFcDeckId = 'cardio';
+    let currentFcIndex = 0;
+    let currentQuizDeckId = 'cardio';
+    let currentQuizIndex = 0;
+    let currentQuizScore = 0;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('medcard_v2_state');
+        if (saved) {
+          state = JSON.parse(saved);
+        } else {
+          state.decks = JSON.parse(JSON.stringify(DEFAULT_DECKS));
+        }
+      } catch (e) {
+        state.decks = JSON.parse(JSON.stringify(DEFAULT_DECKS));
+      }
+      if (state.dark) document.body.classList.add('dark');
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('medcard_v2_state', JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function toggleTheme() {
+      state.dark = !state.dark;
+      document.body.classList.toggle('dark', state.dark);
+      saveState();
+    }
+
+    function navigate(view) {
+      ['dashboard', 'flashcards', 'quiz', 'add'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+      });
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-view') === view);
+      });
+      if (view === 'dashboard') renderDashboard();
+      if (view === 'flashcards') { populateSelects(); loadFlashcardDeck(currentFcDeckId); }
+      if (view === 'quiz') { populateSelects(); startQuiz(currentQuizDeckId); }
+      if (view === 'add') populateSelects();
+      window.scrollTo(0, 0);
+    }
+
+    function renderDashboard() {
+      document.getElementById('stat-reviewed').textContent = state.stats.reviewed;
+      const pct = state.stats.reviewed ? Math.round((state.stats.mastered / state.stats.reviewed) * 100) : 0;
+      document.getElementById('stat-mastery').textContent = pct + '%';
+      document.getElementById('stat-quizzes').textContent = state.stats.quizzes;
+
+      const grid = document.getElementById('decks-grid');
+      grid.innerHTML = '';
+      state.decks.forEach(deck => {
+        const isLocked = deck.locked && !state.premiumUnlocked;
+        const el = document.createElement('div');
+        el.className = 'deck-card' + (isLocked ? ' locked' : '');
+        el.innerHTML = `
+          <div>
+            <div class="deck-head">
+              <div class="deck-title">${deck.title}</div>
+              <span class="badge ${isLocked ? 'badge-lock' : 'badge-free'}">${isLocked ? 'قفل (ویژه)' : 'فعال'}</span>
+            </div>
+            <p class="deck-desc" style="margin-top:6px">${deck.desc}</p>
+          </div>
+          <div>
+            <div class="deck-meta" style="margin-bottom:12px">
+              <span>${deck.flashcards.length} فلش‌کارت</span>
+              <span>${deck.quizzes.length} تست</span>
+            </div>
+            <div class="deck-actions">
+              ${isLocked
+                ? `<button class="btn btn-primary" style="grid-column:span 2" onclick="openPremiumModal()">باز کردن قفل با کد</button>`
+                : `<button class="btn btn-primary" onclick="openDeckFlashcards('${deck.id}')">مرور فلش‌کارت</button>
+                   <button class="btn btn-outline" onclick="openDeckQuiz('${deck.id}')">شروع آزمون</button>`
+              }
+            </div>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+    }
+
+    function populateSelects() {
+      const unlockedDecks = state.decks.filter(d => !d.locked || state.premiumUnlocked);
+      ['fc-deck-select', 'qz-deck-select', 'add-deck-select'].forEach(id => {
+        const sel = document.getElementById(id);
+        const prev = sel.value;
+        sel.innerHTML = unlockedDecks.map(d => `<option value="${d.id}">${d.title}</option>`).join('');
+        if (prev && unlockedDecks.some(d => d.id === prev)) sel.value = prev;
+      });
+    }
+
+    function startQuickReview() {
+      currentFcDeckId = state.decks[0].id;
+      navigate('flashcards');
+    }
+
+    function openDeckFlashcards(id) {
+      currentFcDeckId = id;
+      navigate('flashcards');
+    }
+
+    function loadFlashcardDeck(id) {
+      currentFcDeckId = id;
+      currentFcIndex = 0;
+      document.getElementById('fc-deck-select').value = id;
+      renderCard();
+    }
+
+    function renderCard() {
+      const deck = state.decks.find(d => d.id === currentFcDeckId) || state.decks[0];
+      const inner = document.getElementById('fc-inner');
+      inner.classList.remove('flipped');
+      if (!deck.flashcards.length) {
+        document.getElementById('fc-counter').textContent = '0 / 0';
+        document.getElementById('fc-front-text').textContent = 'هنوز کارتی در این بسته نیست.';
+        document.getElementById('fc-back-text').textContent = '';
+        document.getElementById('fc-hy-box').classList.add('hidden');
+        return;
+      }
+      const card = deck.flashcards[currentFcIndex];
+      document.getElementById('fc-counter').textContent = (currentFcIndex + 1) + ' / ' + deck.flashcards.length;
+      document.getElementById('fc-front-text').textContent = card.front;
+      document.getElementById('fc-back-text').innerText = card.back;
+      const hy = document.getElementById('fc-hy-box');
+      if (card.hy) {
+        hy.textContent = 'نکته طلایی: ' + card.hy;
+        hy.classList.remove('hidden');
+      } else {
+        hy.classList.add('hidden');
+      }
+    }
+
+    function flipCard() {
+      document.getElementById('fc-inner').classList.toggle('flipped');
+    }
+
+    function nextCard() {
+      const deck = state.decks.find(d => d.id === currentFcDeckId);
+      if (!deck.flashcards.length) return;
+      currentFcIndex = (currentFcIndex + 1) % deck.flashcards.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      const deck = state.decks.find(d => d.id === currentFcDeckId);
+      if (!deck.flashcards.length) return;
+      currentFcIndex = (currentFcIndex - 1 + deck.flashcards.length) % deck.flashcards.length;
+      renderCard();
+    }
+
+    function rateCard(mastered) {
+      state.stats.reviewed++;
+      if (mastered) state.stats.mastered++;
+      saveState();
+      showToast(mastered ? 'عالی! به عنوان تسلط ثبت شد.' : 'برای مرور مجدد علامت خورد.');
+      nextCard();
+    }
+
+    function openDeckQuiz(id) {
+      currentQuizDeckId = id;
+      navigate('quiz');
+    }
+
+    function startQuiz(id) {
+      currentQuizDeckId = id;
+      currentQuizIndex = 0;
+      currentQuizScore = 0;
+      document.getElementById('qz-deck-select').value = id;
+      document.getElementById('qz-card').classList.remove('hidden');
+      document.getElementById('qz-result').classList.add('hidden');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const deck = state.decks.find(d => d.id === currentQuizDeckId) || state.decks[0];
+      if (!deck.quizzes.length) {
+        document.getElementById('qz-question').textContent = 'هنوز تستی برای این درس ثبت نشده است.';
+        document.getElementById('qz-options').innerHTML = '';
+        document.getElementById('qz-counter').textContent = '';
+        return;
+      }
+      const q = deck.quizzes[currentQuizIndex];
+      document.getElementById('qz-counter').textContent = 'سوال ' + (currentQuizIndex + 1) + ' از ' + deck.quizzes.length;
+      document.getElementById('qz-question').textContent = q.q;
+      document.getElementById('qz-explanation').classList.add('hidden');
+      document.getElementById('qz-next-btn').classList.add('hidden');
+
+      const opts = document.getElementById('qz-options');
+      opts.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.textContent = (idx + 1) + ') ' + opt;
+        b.onclick = () => selectOption(idx, b);
+        opts.appendChild(b);
+      });
+    }
+
+    function selectOption(idx, btn) {
+      const deck = state.decks.find(d => d.id === currentQuizDeckId);
+      const q = deck.quizzes[currentQuizIndex];
+      const buttons = document.querySelectorAll('#qz-options .opt-btn');
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.ans) b.classList.add('correct');
+      });
+      if (idx === q.ans) {
+        currentQuizScore++;
+      } else {
+        btn.classList.add('wrong');
+      }
+      state.stats.quizzes++;
+      saveState();
+
+      const exp = document.getElementById('qz-explanation');
+      exp.textContent = 'پاسخ تشریحی: ' + (q.exp || 'ثبت نشده');
+      exp.classList.remove('hidden');
+      document.getElementById('qz-next-btn').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      const deck = state.decks.find(d => d.id === currentQuizDeckId);
+      currentQuizIndex++;
+      if (currentQuizIndex >= deck.quizzes.length) {
+        document.getElementById('qz-card').classList.add('hidden');
+        document.getElementById('qz-result').classList.remove('hidden');
+        document.getElementById('qz-score-text').textContent = `نمره شما: ${currentQuizScore} از ${deck.quizzes.length}`;
+      } else {
+        renderQuestion();
+      }
+    }
+
+    function switchAddTab(tab) {
+      document.getElementById('tab-fc').classList.toggle('active', tab === 'fc');
+      document.getElementById('tab-qz').classList.toggle('active', tab === 'qz');
+      document.getElementById('form-fc').classList.toggle('hidden', tab !== 'fc');
+      document.getElementById('form-qz').classList.toggle('hidden', tab !== 'qz');
+    }
+
+    function saveNewFlashcard() {
+      const deckId = document.getElementById('add-deck-select').value;
+      const front = document.getElementById('in-fc-front').value.trim();
+      const back = document.getElementById('in-fc-back').value.trim();
+      const hy = document.getElementById('in-fc-hy').value.trim();
+      if (!front || !back) return showToast('لطفاً سوال و پاسخ را کامل وارد کنید.');
+      const deck = state.decks.find(d => d.id === deckId);
+      deck.flashcards.push({ front, back, hy });
+      saveState();
+      document.getElementById('in-fc-front').value = '';
+      document.getElementById('in-fc-back').value = '';
+      document.getElementById('in-fc-hy').value = '';
+      showToast('فلش‌کارت جدید ذخیره شد!');
+    }
+
+    function saveNewQuiz() {
+      const deckId = document.getElementById('add-deck-select').value;
+      const q = document.getElementById('in-qz-q').value.trim();
+      const options = [0,1,2,3].map(i => document.getElementById('in-qz-o' + i).value.trim());
+      const ans = parseInt(document.getElementById('in-qz-ans').value, 10);
+      const exp = document.getElementById('in-qz-exp').value.trim();
+      if (!q || options.some(o => !o)) return showToast('لطفاً سوال و هر ۴ گزینه را وارد کنید.');
+      const deck = state.decks.find(d => d.id === deckId);
+      deck.quizzes.push({ q, options, ans, exp });
+      saveState();
+      document.getElementById('in-qz-q').value = '';
+      [0,1,2,3].forEach(i => document.getElementById('in-qz-o' + i).value = '');
+      document.getElementById('in-qz-exp').value = '';
+      showToast('تست جدید ذخیره شد!');
+    }
+
+    function openPremiumModal() {
+      document.getElementById('premium-modal').classList.remove('hidden');
+    }
+
+    function closePremiumModal() {
+      document.getElementById('premium-modal').classList.add('hidden');
+    }
+
+    function unlockPremium() {
+      const code = document.getElementById('premium-code').value.trim().toUpperCase();
+      if (code === 'MED2026') {
+        state.premiumUnlocked = true;
+        saveState();
+        closePremiumModal();
+        renderDashboard();
+        showToast('بسته ویژه با موفقیت فعال شد!');
+      } else {
+        showToast('کد اشتباه است! کد آزمایشی: MED2026');
+      }
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state.decks, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'medcard-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetAllData() {
+      if (!confirm('آیا مطمئن هستید همه تغییرات به حالت اولیه برگردد؟')) return;
+      state.decks = JSON.parse(JSON.stringify(DEFAULT_DECKS));
+      state.stats = { reviewed: 0, mastered: 0, quizzes: 0 };
+      state.premiumUnlocked = false;
+      saveState();
+      renderDashboard();
+      showToast('اطلاعات بازنشانی شد.');
+    }
+
+    loadState();
+    renderDashboard();
+  </script>
+</body>
+</html>
